@@ -38,20 +38,6 @@ PAGE_ASSIGN1 = "Assignment 1 - Conservation & connectivity"
 MOVES = {"diag": "\u2196", "up": "\u2191", "left": "\u2190"}
 OFFSET_KEYS = ("matrix_row_offset", "matrix_col_offset")
 
-# Assignment 1 constants
-SEED_PROTEINS_BY_DIGIT = {
-    "0": "CDK2",
-    "1": "PCNA",
-    "2": "KRAS",
-    "3": "MAPK1",
-    "4": "CASP3",
-    "5": "SOD1",
-    "6": "RAC1",
-    "7": "RAD51",
-    "8": "BCL2",
-    "9": "GSK3B",
-}
-
 TARGET_SPECIES = {
     "human": 9606,
     "mouse": 10090,
@@ -1106,19 +1092,11 @@ def render_assignment1():
         "Shannon entropy conservation, and NetworkX centralities."
     )
 
+    target_seed = "MAPK1"
+
     with st.container(border=True):
-        col_seed, col_custom, col_refresh = st.columns([2, 2, 1])
-        seed_choice = col_seed.selectbox(
-            "Seed protein (by matric last digit)",
-            options=list(SEED_PROTEINS_BY_DIGIT.values()),
-            index=3,  # Default: MAPK1 (digit 3)
-            help="Digit 0: CDK2, 1: PCNA, 2: KRAS, 3: MAPK1, 4: CASP3, 5: SOD1, 6: RAC1, 7: RAD51, 8: BCL2, 9: GSK3B",
-        )
-        custom_seed = col_custom.text_input(
-            "Or enter custom human gene symbol",
-            value="",
-            placeholder="e.g. TP53",
-        )
+        col_info, col_refresh = st.columns([3, 1])
+        col_info.markdown("**Seed protein:** `MAPK1`")
         force_refresh = col_refresh.checkbox(
             "Force API refresh",
             value=False,
@@ -1126,18 +1104,10 @@ def render_assignment1():
         )
         run_btn = st.button("Load / Run Pipeline", type="primary")
 
-    active_seed = (
-        custom_seed.strip().upper() if custom_seed.strip() else seed_choice
-    )
+    if run_btn and force_refresh:
+        run_full_pipeline.clear()
 
-    if run_btn:
-        if force_refresh:
-            run_full_pipeline.clear()
-        st.session_state["a1_seed"] = active_seed
-        st.session_state["a1_force"] = force_refresh
-
-    target_seed = st.session_state.get("a1_seed", active_seed)
-    do_force = st.session_state.pop("a1_force", False)
+    do_force = bool(run_btn and force_refresh)
 
     with st.spinner(
         f"Running pipeline for {target_seed} (uses disk cache if already retrieved)..."
