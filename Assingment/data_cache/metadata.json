@@ -1,0 +1,29 @@
+{
+  "seed_protein": "MAPK1",
+  "retrieval_date": "2026-12-09 23:38:54",
+  "selected_proteins": [
+    "MAPK1",
+    "MAPK14",
+    "DUSP1",
+    "MKNK2",
+    "MAP2K2",
+    "MAPK3",
+    "TP53",
+    "DUSP6",
+    "PTPRR",
+    "MAP2K1",
+    "PTPN7",
+    "PEA15",
+    "JUN",
+    "ELK1",
+    "MBP",
+    "RPS6KA1",
+    "MKNK1",
+    "RAF1",
+    "DUSP4",
+    "ARRB2",
+    "MYC"
+  ],
+  "num_nodes": 21,
+  "num_edges": 68
+}
