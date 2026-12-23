@@ -1,4 +1,4 @@
-"""SECB3103 - Labs 1 & 2 + Assignment 1: Conservation & Connectivity."""
+"""SECB3103 - Labs 1, 2 & 3 + Assignment 1: Conservation & Connectivity."""
 
 from collections import Counter
 from datetime import datetime
@@ -17,6 +17,14 @@ import requests
 from scipy.stats import spearmanr
 import streamlit as st
 
+import importlib.util
+from pathlib import Path
+
+LAB3_FILE = Path(__file__).parent / "Lab" / "lab3-alisyahumayraa.py"
+_spec = importlib.util.spec_from_file_location("lab3", LAB3_FILE)
+assert _spec is not None and _spec.loader is not None
+lab3 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(lab3)
 # --------------------------------------------------------------------------- #
 # Constants
 # --------------------------------------------------------------------------- #
@@ -33,6 +41,7 @@ LOCAL = "local"
 
 PAGE_LAB1 = "Lab 1 - Sequence retriever & analyser"
 PAGE_ALIGN = "Lab 2 - Pairwise alignment"
+PAGE_LAB3 = "Lab 3 - Sequence matching"
 PAGE_ASSIGN1 = "Assignment 1 - Conservation & connectivity"
 
 MOVES = {"diag": "\u2196", "up": "\u2191", "left": "\u2190"}
@@ -1812,7 +1821,7 @@ def main():
         st.title("SECB3103")
         page = st.radio(
             "Navigation",
-            [PAGE_LAB1, PAGE_ALIGN, PAGE_ASSIGN1],
+            [PAGE_LAB1, PAGE_ALIGN, PAGE_LAB3, PAGE_ASSIGN1],
             key="nav_page",
         )
         st.markdown("---")
@@ -1829,6 +1838,7 @@ def main():
         st.caption(
             "Lab 1: NCBI Entrez + ProtParam.\n"
             "Lab 2: Pairwise alignment.\n"
+            "Lab 3: Naive & Boyer–Moore matching.\n"
             "Assignment 1: PPI network & conservation."
         )
 
@@ -1836,6 +1846,8 @@ def main():
         render_lab1()
     elif page == PAGE_ALIGN:
         render_lab2()
+    elif page == PAGE_LAB3:
+        lab3.render()
     else:
         render_assignment1()
 
